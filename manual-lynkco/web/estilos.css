@@ -1,0 +1,91 @@
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.2; /* Mejora mucho la legibilidad */
+  color: #333;      /* Un gris muy oscuro suele ser más elegante que el negro puro */
+  counter-reset: seccion;
+}
+
+h1::before {
+
+}
+
+#gallery img {
+  max-width: 400px; 
+  height: auto;
+  margin: 4px;
+}
+
+h1 {
+	font-size: 1.2em;
+}
+
+h2 {
+	font-size: 1.1em;
+}
+
+
+/* Si quieres asegurar que en el PDF se vea exactamente igual */
+@media print {
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20pt; /* Tamaño estándar óptimo para lectura en papel */
+  }
+  
+  h1 {
+	font-size: 24pt;
+  }
+  
+  h2 {
+  	font-size: 22pt;
+  }
+  
+  @page {
+  	margin-left: 0.5cm;
+  	margin-right: 0.5cm;
+  }  
+  
+  .pagina {
+    /* Fuerza un salto de página antes de cada div con esta clase */
+    break-after: page;    
+    /* Compatibilidad con navegadores más antiguos */
+    page-break-after: always;
+	display: block;
+  }  
+}
+
+
+
+.article-right {
+	display: none;
+}
+
+.overline {
+	display: none;
+}
+
+.back-button {
+	display: none;
+}
+
+.articels-section {
+	display: none;
+}
+
+.oculto {
+	display:none;
+}
+
+h1:has(> .type-h1:first-child) {
+	background-color:lightgray;	
+	border: solid;
+	border-radius: 8px;
+	padding: 10px;
+	
+
+}
+
+h1:has(> .type-h1:first-child):before {
+	counter-increment: seccion; /* Suma 1 a cada h1 */
+	content: counter(seccion) ". "; /* Muestra el número antes del texto */
+}
+
